@@ -33,6 +33,26 @@ const allProjects = [
             "Local web research agent built with LangGraph. It plans, searches, fetches, extracts facts, recalls prior memory, and synthesizes a grounded report while staying within a 16 GB VRAM budget.",
         },
         {
+          id: "a2c9e1d4-6b3f-45e2-9f7a-0c8b9d3e4f56",
+          name: "Speech to Speech Avatar Agent",
+          images: ["https://github.com/strcoder4007/S2S-Lipsync-UnrealAvatar-Backend/blob/main/images/2.gif?raw=true"],
+          tags: ["2025", "ml", "Speech", "TTS", "STT", "Unreal Engine", "Realtime"],
+          code: "https://github.com/strcoder4007/S2S-Lipsync-UnrealAvatar-Backend",
+          blog: false,
+          description:
+            "Speech‑to‑speech backend for a real‑time Unreal Engine avatar — STT in, LLM response, TTS out, plus viseme timing for accurate lip‑sync.",
+        },
+        {
+          id: "85b39e2d-f5a0-47c7-ae2d-06297acbe963",
+          name: "NFS Self Driving Simulation",
+          images: ["https://github.com/strcoder4007/Need-For-Speed-Self-driving/blob/main/images/nfsmw1.gif?raw=true"],
+          tags: ["2024", "ml", "Tensorflow 2", "InceptionResNetV2", "Vision", "OpenCV", "Python"],
+          code: "https://github.com/strcoder4007/Need-For-Speed-Self-driving",
+          blog: true,
+          description:
+            "I trained a ConvNet to play Need for Speed: Most Wanted purely from pixels, using InceptionResNetV2, OpenCV, and TensorFlow 2.",
+        },
+        {
           id: "f0b5a7b2-2a4d-4f1e-9c51-7a8b3e50b1a1",
           name: "Browser Agent",
           images: ["https://github.com/strcoder4007/browser-agent/blob/main/1.gif?raw=true"],
@@ -43,14 +63,65 @@ const allProjects = [
             "A browser automation agent that plans multi‑step tasks, reasons with an LLM, and controls tools end‑to‑end to crawl any website and extract structured data.",
         },
         {
-          id: "a2c9e1d4-6b3f-45e2-9f7a-0c8b9d3e4f56",
-          name: "Speech to Speech Avatar Agent",
-          images: ["https://github.com/strcoder4007/S2S-Lipsync-UnrealAvatar-Backend/blob/main/images/2.gif?raw=true"],
-          tags: ["2025", "ml", "Speech", "TTS", "STT", "Unreal Engine", "Realtime"],
-          code: "https://github.com/strcoder4007/S2S-Lipsync-UnrealAvatar-Backend",
+          id: "a3b859f2-f5ea-49a2-ae91-c5be0ddf3e86",
+          name: "Training Layer Visualization",
+          images: ["https://github.com/strcoder4007/Training-Visualization/blob/main/images/layers.gif?raw=true"],
+          tags: ["2024", "ml", "PyTorch", "OpenCV", "Python"],
+          code: "https://github.com/strcoder4007/Training-Visualization",
+          blog: true,
+          description:
+            "A real‑time view into a model’s hidden layers using PyTorch and OpenCV.",
+        },
+        {
+          id: "0c2d3e4f-5a6b-7c8d-9e0f-1a2b3c4d5e6f",
+          name: "Easy News",
+          images: ["https://github.com/strcoder4007/easynews/blob/main/src/assets/easynews1.png?raw=true"],
+          tags: ["2026", "ml", "Web search Agent", "Web"],
+          code: "https://github.com/strcoder4007/easynews",
+          live: "https://strcoder4007.github.io/easynews/",
           blog: false,
           description:
-            "Speech‑to‑speech backend for a real‑time Unreal Engine avatar — STT in, LLM response, TTS out, plus viseme timing for accurate lip‑sync.",
+            "Deep research agent with web access that keeps every topic on a swappable deck, digs for breaking coverage, and lets you steer the prompt with explicit constraints.",
+        },
+        {
+          id: "4e8a86ee-5a59-4c24-b0c1-d78cd165f771",
+          name: "Mario Reinforcement Learning",
+          images: ["https://github.com/strcoder4007/Mario-Reinforcement-Learning/blob/main/images/mario_ppo.gif?raw=true"],
+          tags: ["2024", "ml", "Tensorflow 2", "Reinforcement Learning", "OpenAI Gym", "PPO Algorithm", "Python"],
+          code: "https://github.com/strcoder4007/Mario-Reinforcement-Learning",
+          blog: true,
+          description:
+            "Trained a Mario agent on Level 1‑1 with Stable Baselines 3 (PPO), TensorFlow 2, and OpenAI Gym.",
+        },
+        {
+          id: "85b39e2d-f5a0-67c7-ae2d-06297acbe963",
+          name: "Multi Agent AI System",
+          images: ["https://github.com/strcoder4007/Multi-Agent-AI-System/blob/main/image.jpg?raw=true"],
+          tags: ["2024", "ml", "Gen AI", "Crew AI", "Langchain", "Agents"],
+          code: "https://github.com/strcoder4007/Multi-Agent-AI-System",
+          blog: false,
+          description:
+            "A multi‑agent system built with CrewAI, LangChain, and Llama 3.1 (8B). Agents coordinate to complete tasks — from planning to generating keynote‑style content.",
+        },
+        {
+          id: "e17a5c2b-4f6d-49c0-9b21-83f1c4a9d7e3",
+          name: "Customer Call Sentiment Analysis",
+          images: ["https://github.com/strcoder4007/voice-sentiment-analysis/blob/main/images/4.gif?raw=true"],
+          tags: ["2025", "ml", "Data", "multimodal model", "Analytics"],
+          code: "https://github.com/strcoder4007/voice-sentiment-analysis",
+          blog: false,
+          description:
+            "Customer call analysis app with: Speech-to-Text + speaker diarization. Takes into account not only the text but tone, rythym etc.",
+        },
+        {
+          id: "eb66bcbb-9ff3-4bcc-a42f-1b944cfb33ed",
+          name: "Codeforces Submissions (C++)",
+          images: ["codeforces.png"],
+          tags: ["2014-2017", "Algorithms", "C++", "Math", "Number theory", "Bitmask", "Graph Theory", "algo", "Dynamic Programming"],
+          code: "https://github.com/strcoder4007/Codeforces-Solutions",
+          live: "https://codeforces.com/profile/__STR",
+          description:
+            "800+ Codeforces problems solved in C++ — algorithms and data structures.",
         },
         {
           id: "6e8f4a2b-1c3d-4e5f-9a0b-1c2d3e4f5a6b",
@@ -95,57 +166,6 @@ const allProjects = [
             "A small Flask API plus static UI for experimenting with the Qwen image edit pipeline. The backend loads the real GGUF models when they are available.",
         },
         {
-          id: "0c2d3e4f-5a6b-7c8d-9e0f-1a2b3c4d5e6f",
-          name: "Easy News",
-          images: ["https://github.com/strcoder4007/easynews/blob/main/src/assets/easynews1.png?raw=true"],
-          tags: ["2026", "ml", "Web search Agent", "Web"],
-          code: "https://github.com/strcoder4007/easynews",
-          live: "https://strcoder4007.github.io/easynews/",
-          blog: false,
-          description:
-            "Deep research agent with web access that keeps every topic on a swappable deck, digs for breaking coverage, and lets you steer the prompt with explicit constraints.",
-        },
-        {
-          id: "a3b859f2-f5ea-49a2-ae91-c5be0ddf3e86",
-          name: "Training Layer Visualization",
-          images: ["https://github.com/strcoder4007/Training-Visualization/blob/main/images/layers.gif?raw=true"],
-          tags: ["2024", "ml", "PyTorch", "OpenCV", "Python"],
-          code: "https://github.com/strcoder4007/Training-Visualization",
-          blog: true,
-          description:
-            "A real‑time view into a model’s hidden layers using PyTorch and OpenCV.",
-        },
-        {
-          id: "e17a5c2b-4f6d-49c0-9b21-83f1c4a9d7e3",
-          name: "Customer Call Sentiment Analysis",
-          images: ["https://github.com/strcoder4007/voice-sentiment-analysis/blob/main/images/4.gif?raw=true"],
-          tags: ["2025", "ml", "Data", "multimodal model", "Analytics"],
-          code: "https://github.com/strcoder4007/voice-sentiment-analysis",
-          blog: false,
-          description:
-            "Customer call analysis app with: Speech-to-Text + speaker diarization. Takes into account not only the text but tone, rythym etc.",
-        },
-        {
-          id: "85b39e2d-f5a0-67c7-ae2d-06297acbe963",
-          name: "Multi Agent AI System",
-          images: ["https://github.com/strcoder4007/Multi-Agent-AI-System/blob/main/image.jpg?raw=true"],
-          tags: ["2024", "ml", "Gen AI", "Crew AI", "Langchain", "Agents"],
-          code: "https://github.com/strcoder4007/Multi-Agent-AI-System",
-          blog: false,
-          description:
-            "A multi‑agent system built with CrewAI, LangChain, and Llama 3.1 (8B). Agents coordinate to complete tasks — from planning to generating keynote‑style content.",
-        },
-        {
-          id: "85b39e2d-f5a0-47c7-ae2d-06297acbe963",
-          name: "NFS Self Driving Simulation",
-          images: ["https://github.com/strcoder4007/Need-For-Speed-Self-driving/blob/main/images/nfsmw1.gif?raw=true"],
-          tags: ["2024", "ml", "Tensorflow 2", "InceptionResNetV2", "Vision", "OpenCV", "Python"],
-          code: "https://github.com/strcoder4007/Need-For-Speed-Self-driving",
-          blog: true,
-          description:
-            "I trained a ConvNet to play Need for Speed: Most Wanted purely from pixels, using InceptionResNetV2, OpenCV, and TensorFlow 2.",
-        },
-        {
           id: "c5d7f9a1-83b2-4e9d-bc4f-2e7a6c9d0f12",
           name: "Unreal WebSocket Bridge",
           images: ["https://github.com/strcoder4007/unreal-websocket/blob/main/images/3.gif?raw=true"],
@@ -154,26 +174,6 @@ const allProjects = [
           blog: false,
           description:
             "A lightweight WebSocket bridge that streams AI‑driven commands, audio, and visemes into Unreal Engine for live character animation.",
-        },
-        {
-          id: "eb66bcbb-9ff3-4bcc-a42f-1b944cfb33ed",
-          name: "Codeforces Submissions (C++)",
-          images: ["codeforces.png"],
-          tags: ["2014-2017", "Algorithms", "C++", "Math", "Number theory", "Bitmask", "Graph Theory", "algo", "Dynamic Programming"],
-          code: "https://github.com/strcoder4007/Codeforces-Solutions",
-          live: "https://codeforces.com/profile/__STR",
-          description:
-            "800+ Codeforces problems solved in C++ — algorithms and data structures.",
-        },
-        {
-          id: "4e8a86ee-5a59-4c24-b0c1-d78cd165f771",
-          name: "Mario Reinforcement Learning",
-          images: ["https://github.com/strcoder4007/Mario-Reinforcement-Learning/blob/main/images/mario_ppo.gif?raw=true"],
-          tags: ["2024", "ml", "Tensorflow 2", "Reinforcement Learning", "OpenAI Gym", "PPO Algorithm", "Python"],
-          code: "https://github.com/strcoder4007/Mario-Reinforcement-Learning",
-          blog: true,
-          description:
-            "Trained a Mario agent on Level 1‑1 with Stable Baselines 3 (PPO), TensorFlow 2, and OpenAI Gym.",
         },
         {
           id: "9c19724b-bd93-4d52-aeb0-63adca6cfce9",
@@ -212,9 +212,6 @@ const allProjects = [
           description:
             "My ML practice repo: from algorithms (Linear/Logistic Reg, K‑NN, SVM, clustering, K‑Means) to deep learning (ConvNets, ResNet, MobileNet, RNN/LSTM, RL) using NumPy, Pandas, Matplotlib, TensorFlow v1/v2, and PyTorch.",
         },
-
-
-
         {
           id: "bcd2eeab-bbef-4f5b-ad7a-c7db4edf89cb",
           name: "Instacode Online Judge",
@@ -295,8 +292,6 @@ const allProjects = [
           description:
             "Open‑source tool that tracks competitive programming contests across sites so you never miss one.",
         },
-
-
         {
           id: "936ba873-6d1a-4edd-acf0-ffa5e1aa2c24",
           name: "Sphere Online Judge Submissions (C++)",
