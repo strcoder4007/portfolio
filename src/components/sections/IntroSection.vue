@@ -108,17 +108,16 @@ export default {
 .container {
   background: transparent;
   height: 100%;
+  min-height: 0;
 }
 
 .intro-section {
-  height: 100%;
-  min-height: 600px;
-  background: transparent;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 64px 48px;
+  justify-content: flex-start;
+  padding: 32px 48px;
   color: var(--color-text);
+  min-height: 0;
 }
 
 .intro-text {
@@ -128,17 +127,16 @@ export default {
 }
 
 .profile-block {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 .role {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .role-title {
-  padding-top: 30px;
-  font-size: clamp(38px, 4.5vw, 62px);
-  line-height: 0.9;
+  font-size: clamp(32px, 4.2vw, 56px);
+  line-height: 0.95;
   color: var(--color-text);
   text-transform: uppercase;
 }
@@ -147,7 +145,7 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .contact-link {
@@ -179,7 +177,7 @@ export default {
 
 .about {
   max-width: 540px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.7;
@@ -194,7 +192,7 @@ export default {
   display: flex;
   flex-wrap: nowrap;
   gap: 12px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 @media (max-width: 480px) {
@@ -206,7 +204,7 @@ export default {
 .social-section {
   display: flex;
   gap: 20px;
-  margin-bottom: 48px;
+  margin-bottom: 32px;
 }
 
 .social-link {
@@ -231,7 +229,7 @@ export default {
 
 .footer {
   margin-top: auto;
-  padding-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--color-border);
 }
 
@@ -250,30 +248,137 @@ export default {
   text-decoration: underline;
 }
 
-@media (max-width: 900px) {
+/* Tablet / medium screens */
+@media (max-width: 1023px) {
   .intro-section {
-    padding: 48px 32px;
+    padding: 32px 40px;
   }
   .role-title {
-    font-size: clamp(28px, 5vw, 44px);
+    font-size: clamp(30px, 4.6vw, 48px);
   }
 }
 
-@media (max-width: 768px) and (max-height: 700px) {
+/* Small screens */
+@media (max-width: 900px) {
   .intro-section {
-    justify-content: flex-start;
-    padding: 32px 24px;
+    padding: 28px 32px;
   }
   .role-title {
-    font-size: 26px;
+    font-size: clamp(26px, 5vw, 42px);
+  }
+}
+
+/* Mobile width */
+@media (max-width: 768px) {
+  .intro-section {
+    padding: 24px 24px 32px;
+  }
+  .profile-block {
+    margin-bottom: 20px;
+  }
+  .contact-block {
+    margin-bottom: 20px;
   }
   .about {
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
+    font-size: 15px;
   }
   .cta-row {
     flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .social-section {
+    margin-bottom: 24px;
+  }
+  .role-title {
+    font-size: clamp(28px, 8vw, 40px);
+  }
+}
+
+/* Very small height — collapse spacing and shrink type so the title clears the header */
+@media (max-height: 820px) {
+  .intro-section {
+    padding: 20px 40px 24px;
+  }
+  .profile-block {
+    margin-bottom: 18px;
+  }
+  .contact-block {
+    margin-bottom: 18px;
+  }
+  .about {
+    margin-bottom: 18px;
+  }
+  .cta-row {
+    margin-bottom: 18px;
+  }
+  .social-section {
+    margin-bottom: 20px;
+  }
+  .footer {
+    padding-top: 16px;
+  }
+  .role-title {
+    font-size: clamp(26px, 4vw, 46px);
+  }
+}
+
+@media (max-height: 680px) {
+  .intro-section {
+    padding: 16px 32px 20px;
+  }
+  .profile-block {
+    margin-bottom: 12px;
+  }
+  .contact-block {
+    margin-bottom: 12px;
+  }
+  .about {
+    margin-bottom: 12px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .cta-row {
+    margin-bottom: 12px;
+  }
+  .social-section {
+    margin-bottom: 14px;
+  }
+  .footer {
+    padding-top: 12px;
+  }
+  .role-title {
+    font-size: clamp(22px, 3.6vw, 36px);
+  }
+}
+
+@media (max-height: 540px) {
+  .intro-section {
+    padding: 12px 24px 16px;
+  }
+  .profile-block {
+    margin-bottom: 8px;
+  }
+  .contact-block {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .about {
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .cta-row {
+    margin-bottom: 8px;
+  }
+  .social-section {
+    margin-bottom: 10px;
+  }
+  .footer {
+    padding-top: 8px;
+  }
+  .role-title {
+    font-size: clamp(18px, 3vw, 28px);
   }
 }
 </style>
