@@ -1,6 +1,14 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 
+# Match the PrismML design system palette from src/App.vue
+PALETTE = {
+    "bg_top":       (0xE9, 0xE4, 0xE0, 255),  # --color-bg       #E9E4E0
+    "bg_bottom":    (0xE2, 0xDD, 0xD8, 255),  # --color-bg-alt   #E2DDD8
+    "text":         (0x26, 0x2C, 0x35, 255),  # --color-text     #262C35
+    "accent":       (0xCF, 0xBE, 0xBE, 255),  # --color-accent   #CFBEBE
+}
+
 size = 64
 padding = 3
 border_width = 3
@@ -9,14 +17,12 @@ radius = 14
 img = Image.new("RGBA", (size, size))
 draw = ImageDraw.Draw(img)
 
-# Rounded background with subtle gradient
+# Rounded background with subtle gradient (warm paper feel)
 def draw_gradient_rounded_rect(draw, xy, radius, color_top, color_bottom):
-    # Create a temporary image for the shape mask
     mask = Image.new("L", (size, size), 0)
     mask_draw = ImageDraw.Draw(mask)
     mask_draw.rounded_rectangle(xy, radius=radius, fill=255)
 
-    # Create gradient fill
     gradient = Image.new("RGBA", (size, size))
     for y in range(size):
         ratio = y / (size - 1)
@@ -32,15 +38,15 @@ draw_gradient_rounded_rect(
     draw,
     (padding, padding, size - padding - 1, size - padding - 1),
     radius,
-    (18, 18, 18, 255),   # #121212
-    (30, 30, 30, 255),   # #1e1e1e
+    PALETTE["bg_top"],
+    PALETTE["bg_bottom"],
 )
 
-# Green border
+# Structural border (matches the site-wide structural-border aesthetic)
 draw.rounded_rectangle(
     (padding, padding, size - padding - 1, size - padding - 1),
     radius=radius,
-    outline="#1DB954",
+    outline=PALETTE["text"],
     width=border_width,
 )
 
@@ -57,7 +63,7 @@ font = None
 for fp in font_paths:
     if os.path.exists(fp):
         try:
-            font = ImageFont.truetype(fp, 28)
+            font = ImageFont.truetype(fp, 26)
             break
         except Exception:
             continue
@@ -65,18 +71,29 @@ for fp in font_paths:
 if font is None:
     font = ImageFont.load_default()
 
-# Draw "SS" monogram in center, slightly offset up for visual balance
+# "SS" monogram in the text color
 text = "SS"
 bbox = draw.textbbox((0, 0), text, font=font)
 tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
 x = (size - tw) / 2 - bbox[0]
-y = (size - th) / 2 - bbox[1] - 1
+y = (size - th) / 2 - bbox[1] - 2
 
 # Subtle shadow behind text for depth
 shadow_offset = 1
-draw.text((x + shadow_offset, y + shadow_offset), text, fill=(0, 0, 0, 120), font=font)
+draw.text((x + shadow_offset, y + shadow_offset), text, fill=(0, 0, 0, 90), font=font)
 # Main text
-draw.text((x, y), text, fill="#1DB954", font=font)
+draw.text((x, y), text, fill=PALETTE["text"], font=font)
+
+# Small accent diamond (matches the brand-mark ◆ in the NavBar)
+diamond_cx, diamond_cy = 49, 17
+diamond_half = 3
+diamond_pts = [
+    (diamond_cx, diamond_cy - diamond_half),
+    (diamond_cx + diamond_half, diamond_cy),
+    (diamond_cx, diamond_cy + diamond_half),
+    (diamond_cx - diamond_half, diamond_cy),
+]
+draw.polygon(diamond_pts, fill=PALETTE["accent"])
 
 img.save("public/favicon.png", "PNG")
 print("Created favicon.png")
@@ -89,16 +106,17 @@ for s in [16, 32, 48]:
 icons[0].save("public/favicon.ico", format="ICO", sizes=[(s, s) for s in [16, 32, 48]], append_images=icons[1:])
 print("Created favicon.ico")
 
-# Generate SVG favicon with the same design
+# Generate SVG favicon with the same design (matches palette in src/App.vue)
 svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#121212;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1e1e1e;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#E9E4E0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E2DDD8;stop-opacity:1" />
     </linearGradient>
   </defs>
-  <rect x="{padding}" y="{padding}" width="{size - padding * 2}" height="{size - padding * 2}" rx="{radius}" fill="url(#bg)" stroke="#1DB954" stroke-width="{border_width}"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Bricolage, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1DB954">SS</text>
+  <rect x="{padding}" y="{padding}" width="{size - padding * 2}" height="{size - padding * 2}" rx="{radius}" fill="url(#bg)" stroke="#262C35" stroke-width="{border_width}"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Space Grotesk, Bricolage, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#262C35">SS</text>
+  <rect x="46" y="14" width="6" height="6" transform="rotate(45 49 17)" fill="#CFBEBE"/>
 </svg>"""
 
 with open("public/favicon.svg", "w") as f:

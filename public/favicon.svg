@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#121212;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1e1e1e;stop-opacity:1" />
+      <stop offset="0%" style="stop-color:#E9E4E0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E2DDD8;stop-opacity:1" />
     </linearGradient>
   </defs>
-  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="#1DB954" stroke-width="3"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Bricolage, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1DB954">SS</text>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="#262C35" stroke-width="3"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Space Grotesk, Bricolage, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#262C35">SS</text>
+  <rect x="46" y="14" width="6" height="6" transform="rotate(45 49 17)" fill="#CFBEBE"/>
 </svg>
