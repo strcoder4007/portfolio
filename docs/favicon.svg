@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#121212;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1e1e1e;stop-opacity:1" />
+    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#E9E4E0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E2DDD8;stop-opacity:1" />
     </linearGradient>
+    <pattern id="grid" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#262C35" stroke-opacity="0.10" stroke-width="1"/>
+    </pattern>
+    <clipPath id="round">
+      <rect x="3" y="3" width="58" height="58" rx="14"/>
+    </clipPath>
   </defs>
-  <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#bg)" stroke="#1DB954" stroke-width="3"/>
-  <text x="32" y="44" text-anchor="middle" font-family="Bricolage, Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1DB954">SS</text>
+  <g clip-path="url(#round)">
+    <rect x="0" y="0" width="64" height="64" fill="url(#paper)"/>
+    <rect x="0" y="0" width="64" height="64" fill="url(#grid)"/>
+  </g>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="#262C35" stroke-width="3"/>
+  <polygon points="10,46 46,46 54,54 18,54" fill="#B8A8A8"/>
+  <polygon points="32,12 50,32 32,52 14,32" fill="#CFBEBE" stroke="#262C35" stroke-width="3" stroke-linejoin="miter"/>
+  <rect x="30" y="30" width="4" height="4" fill="#262C35"/>
 </svg>
