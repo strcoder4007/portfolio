@@ -1,12 +1,16 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import math
 import os
 
 # Match the PrismML design system palette from src/App.vue
 PALETTE = {
-    "bg_top":       (0xE9, 0xE4, 0xE0, 255),  # --color-bg       #E9E4E0
-    "bg_bottom":    (0xE2, 0xDD, 0xD8, 255),  # --color-bg-alt   #E2DDD8
-    "text":         (0x26, 0x2C, 0x35, 255),  # --color-text     #262C35
-    "accent":       (0xCF, 0xBE, 0xBE, 255),  # --color-accent   #CFBEBE
+    "bg_top":       (0xE9, 0xE4, 0xE0, 255),  # color-bg       #E9E4E0
+    "bg_bottom":    (0xE2, 0xDD, 0xD8, 255),  # color-bg-alt   #E2DDD8
+    "text":         (0x26, 0x2C, 0x35, 255),  # color-text     #262C35
+    "accent":       (0xCF, 0xBE, 0xBE, 255),  # color-accent   #CFBEBE
+    "accent_dim":   (0xB8, 0xA8, 0xA8, 255),  # color-accent-dim #B8A8A8
+    # Mirror grid-color rgba(38, 44, 53, 0.10) from App.vue body background
+    "grid":         (0x26, 0x2C, 0x35, 26),
 }
 
 size = 64
@@ -17,7 +21,7 @@ radius = 14
 img = Image.new("RGBA", (size, size))
 draw = ImageDraw.Draw(img)
 
-# Rounded background with subtle gradient (warm paper feel)
+
 def draw_gradient_rounded_rect(draw, xy, radius, color_top, color_bottom):
     mask = Image.new("L", (size, size), 0)
     mask_draw = ImageDraw.Draw(mask)
@@ -34,6 +38,8 @@ def draw_gradient_rounded_rect(draw, xy, radius, color_top, color_bottom):
 
     img.paste(gradient, (0, 0), mask)
 
+
+# 1. Paper background gradient (clipped to rounded square)
 draw_gradient_rounded_rect(
     draw,
     (padding, padding, size - padding - 1, size - padding - 1),
@@ -42,58 +48,47 @@ draw_gradient_rounded_rect(
     PALETTE["bg_bottom"],
 )
 
-# Structural border (matches the site-wide structural-border aesthetic)
-draw.rounded_rectangle(
-    (padding, padding, size - padding - 1, size - padding - 1),
-    radius=radius,
-    outline=PALETTE["text"],
-    width=border_width,
-)
+# 2. Grid pattern overlay (echoes the body's grid-color grid lines)
+grid_step = 8
+for x in range(padding, size - padding, grid_step):
+    draw.line([(x, padding), (x, size - padding)], fill=PALETTE["grid"], width=1)
+for y in range(padding, size - padding, grid_step):
+    draw.line([(padding, y), (size - padding, y)], fill=PALETTE["grid"], width=1)
 
-# Try to use a nice bold system font
-font_paths = [
-    "/System/Library/Fonts/Helvetica.ttc",
-    "/System/Library/Fonts/SFNSDisplay.ttf",
-    "/System/Library/Fonts/SFNSText.ttf",
-    "/System/Library/Fonts/Supplemental/Arial.ttf",
-    "/System/Library/Fonts/Monaco.ttf",
-]
+# 3. Angular inner frame (echoes the clip-arrow CTA shape)
+cta_pts = [(10, 46), (46, 46), (54, 54), (18, 54)]
+draw.polygon(cta_pts, fill=PALETTE["accent_dim"])
 
-font = None
-for fp in font_paths:
-    if os.path.exists(fp):
-        try:
-            font = ImageFont.truetype(fp, 26)
-            break
-        except Exception:
-            continue
-
-if font is None:
-    font = ImageFont.load_default()
-
-# "SS" monogram in the text color
-text = "SS"
-bbox = draw.textbbox((0, 0), text, font=font)
-tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-x = (size - tw) / 2 - bbox[0]
-y = (size - th) / 2 - bbox[1] - 2
-
-# Subtle shadow behind text for depth
-shadow_offset = 1
-draw.text((x + shadow_offset, y + shadow_offset), text, fill=(0, 0, 0, 90), font=font)
-# Main text
-draw.text((x, y), text, fill=PALETTE["text"], font=font)
-
-# Small accent diamond (matches the brand-mark ◆ in the NavBar)
-diamond_cx, diamond_cy = 49, 17
-diamond_half = 3
+# 4. Brand diamond (mirrors the navbar brand-mark)
+diamond_cx, diamond_cy = 32, 32
+diamond_half = 18
 diamond_pts = [
     (diamond_cx, diamond_cy - diamond_half),
     (diamond_cx + diamond_half, diamond_cy),
     (diamond_cx, diamond_cy + diamond_half),
     (diamond_cx - diamond_half, diamond_cy),
 ]
+# Outline (slightly larger) sits behind the fill so the stroke shows past it
+outline_half = diamond_half + 2
+outline_pts = [
+    (diamond_cx, diamond_cy - outline_half),
+    (diamond_cx + outline_half, diamond_cy),
+    (diamond_cx, diamond_cy + outline_half),
+    (diamond_cx - outline_half, diamond_cy),
+]
+draw.polygon(outline_pts, fill=PALETTE["text"])
 draw.polygon(diamond_pts, fill=PALETTE["accent"])
+
+# 5. Small accent dot anchoring the diamond to the grid
+draw.rectangle((30, 30, 34, 34), fill=PALETTE["text"])
+
+# 6. Structural border on top (matches the site-wide structural-border aesthetic)
+draw.rounded_rectangle(
+    (padding, padding, size - padding - 1, size - padding - 1),
+    radius=radius,
+    outline=PALETTE["text"],
+    width=border_width,
+)
 
 img.save("public/favicon.png", "PNG")
 print("Created favicon.png")
@@ -103,21 +98,39 @@ icons = []
 for s in [16, 32, 48]:
     resized = img.resize((s, s), Image.LANCZOS)
     icons.append(resized)
-icons[0].save("public/favicon.ico", format="ICO", sizes=[(s, s) for s in [16, 32, 48]], append_images=icons[1:])
+icons[0].save(
+    "public/favicon.ico",
+    format="ICO",
+    sizes=[(s, s) for s in [16, 32, 48]],
+    append_images=icons[1:],
+)
 print("Created favicon.ico")
 
 # Generate SVG favicon with the same design (matches palette in src/App.vue)
-svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#E9E4E0;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#E2DDD8;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <rect x="{padding}" y="{padding}" width="{size - padding * 2}" height="{size - padding * 2}" rx="{radius}" fill="url(#bg)" stroke="#262C35" stroke-width="{border_width}"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Space Grotesk, Bricolage, Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="1" fill="#262C35">SS</text>
-  <rect x="46" y="14" width="6" height="6" transform="rotate(45 49 17)" fill="#CFBEBE"/>
-</svg>"""
+svg_content = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {sz} {sz}">\n'
+    '  <defs>\n'
+    '    <linearGradient id="paper" x1="0%" y1="0%" x2="0%" y2="100%">\n'
+    '      <stop offset="0%" style="stop-color:#E9E4E0;stop-opacity:1" />\n'
+    '      <stop offset="100%" style="stop-color:#E2DDD8;stop-opacity:1" />\n'
+    '    </linearGradient>\n'
+    '    <pattern id="grid" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">\n'
+    '      <path d="M 8 0 L 0 0 0 8" fill="none" stroke="#262C35" stroke-opacity="0.10" stroke-width="1"/>\n'
+    '    </pattern>\n'
+    '    <clipPath id="round">\n'
+    '      <rect x="3" y="3" width="58" height="58" rx="14"/>\n'
+    '    </clipPath>\n'
+    '  </defs>\n'
+    '  <g clip-path="url(#round)">\n'
+    '    <rect x="0" y="0" width="64" height="64" fill="url(#paper)"/>\n'
+    '    <rect x="0" y="0" width="64" height="64" fill="url(#grid)"/>\n'
+    '  </g>\n'
+    '  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="#262C35" stroke-width="3"/>\n'
+    '  <polygon points="10,46 46,46 54,54 18,54" fill="#B8A8A8"/>\n'
+    '  <polygon points="32,12 50,32 32,52 14,32" fill="#CFBEBE" stroke="#262C35" stroke-width="3" stroke-linejoin="miter"/>\n'
+    '  <rect x="30" y="30" width="4" height="4" fill="#262C35"/>\n'
+    '</svg>\n'
+).format(sz=size)
 
 with open("public/favicon.svg", "w") as f:
     f.write(svg_content)
