@@ -32,7 +32,7 @@ export default {
       <p>I also solve problems on Codeforces — 800+ solved — which keeps my algorithms and problem-solving muscles sharp.</p>`
 
       const workExperience = `
-      <h2><strong>Senior AI/ML Engineer</strong> @ Optum Health Inc (February 2026 - Present)</h2>
+      <h2><strong>Senior AI Engineer</strong> @ Optum (UnitedHealth Group) (February 2026 - Present)</h2>
       <p>Optum is the health services platform of UnitedHealth Group, serving millions of members across the US healthcare system.</p>
 
       <h4>Key Projects:</h4>
