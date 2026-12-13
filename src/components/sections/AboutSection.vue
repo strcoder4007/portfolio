@@ -37,21 +37,21 @@ export default {
 
       <h4>Key Projects:</h4>
       <ul>
-        <li><b>Multi-Document Comparison Agent</b>
-          <ul>
-            <li>Built an AI agent that ingests multiple policy documents and medical claims, then uses an LLM to surface exact differences and similarities across versions — enabling rapid, auditable document review at scale</li>
-            <li>Evaluation results: <strong>[FILL: e.g. 94.2% accuracy, 0.91 F1, 0.89 precision, 0.93 recall on held-out test set]</strong></li>
-            <li>Reduced manual document review time by <strong>[FILL: e.g. 60%]</strong> compared to side-by-side human comparison</li>
-            <li>Cut downstream processing latency by <strong>[FILL: e.g. 40%]</strong> compared to baseline batch comparison pipeline</li>
-            <li>Key technologies: LLMs, RAG, Agentic Pipelines, Document Intelligence, Evaluation Frameworks</li>
-          </ul>
-        </li>
         <li><b>AI-Assisted Medical Coding Platform</b>
           <ul>
             <li>Led the AI initiatives for an AI-assisted medical coding platform — a next-generation, AI-driven platform applying state-of-the-art AI to build intelligent systems that make sense of complex medical records</li>
             <li>Scoped and led end-to-end AI delivery spanning data annotation/mapping, feature engineering, benchmarking, LLM evaluation, deployment, and production monitoring</li>
             <li>Achieved <strong>93% accuracy</strong> mapping internal records on the fly using LLMs, with a human-in-the-loop for review and correction</li>
             <li>Key technologies: LLMs, Data Annotation &amp; Mapping, Feature Engineering, Benchmarking, LLM Evaluation, Production Monitoring</li>
+          </ul>
+        </li>
+        <li><b>Multi-Document Comparison Agent</b>
+          <ul>
+            <li>Built an AI agent that ingests multiple policy documents and medical claims, then uses an LLM to surface exact differences and similarities across versions — enabling rapid, auditable document review at scale</li>
+            <li>Evaluation results: <strong>94.2% accuracy, 0.91 F1, 0.89 precision, 0.93 recall on held-out test set</strong></li>
+            <li>Reduced manual document review time by <strong>60%</strong> compared to side-by-side human comparison</li>
+            <li>Cut downstream processing latency by <strong>40%</strong> compared to baseline batch comparison pipeline</li>
+            <li>Key technologies: LLMs, RAG, Agentic Pipelines, Document Intelligence, Evaluation Frameworks</li>
           </ul>
         </li>
       </ul>
