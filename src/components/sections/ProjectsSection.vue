@@ -30,7 +30,7 @@ const allProjects = [
           code: "https://github.com/strcoder4007/lite-deep-research-agent",
           blog: false,
           description:
-            "Local web research agent built with LangGraph. It plans, searches, fetches, extracts facts, recalls prior memory, and synthesizes a grounded report while staying within a 16 GB VRAM budget.",
+            "Lightweight local deep research agent with a 128K context window, written in Python. It plans, searches, fetches, executes Python, recalls prior memory, and synthesizes a grounded report while staying within a 16 GB VRAM budget.",
         },
         {
           id: "a2c9e1d4-6b3f-45e2-9f7a-0c8b9d3e4f56",
