@@ -27,7 +27,7 @@ export default {
 
       <p>I build end-to-end systems: data, modeling, evaluation, and production. I concentrate on RAG pipelines, autonomous agents, and squeezing models down for real-time use with quantization, pruning, and distillation. In the last two years I've dug deep into agent architectures (including RL-trained agents) and learned the practical pitfalls teams hit when they try to run agents in production.</p>
 
-      <p>I've shipped AI across government intelligence, healthcare diagnostics, education, and cultural heritage. Currently at Optum (UnitedHealth Group), I'm building AI agents that work with policy documents and medical claims — including a multi-document comparison agent that surfaces exact differences and similarities using LLMs.</p>
+      <p>I've shipped AI across government intelligence, healthcare diagnostics, education, and cultural heritage. Currently at Optum (UnitedHealth Group), I'm leading AI initiatives for an AI-assisted medical coding platform and building AI agents that work with policy documents and medical claims — including a multi-document comparison agent that surfaces exact differences and similarities using LLMs.</p>
 
       <p>I also solve problems on Codeforces — 800+ solved — which keeps my algorithms and problem-solving muscles sharp.</p>`
 
@@ -46,6 +46,21 @@ export default {
             <li>Key technologies: LLMs, RAG, Agentic Pipelines, Document Intelligence, Evaluation Frameworks</li>
           </ul>
         </li>
+        <li><b>AI-Assisted Medical Coding Platform</b>
+          <ul>
+            <li>Led the AI initiatives for an AI-assisted medical coding platform — a next-generation, AI-driven platform applying state-of-the-art AI to build intelligent systems that make sense of complex medical records</li>
+            <li>Scoped and led end-to-end AI delivery spanning data annotation/mapping, feature engineering, benchmarking, LLM evaluation, deployment, and production monitoring</li>
+            <li>Achieved <strong>93% accuracy</strong> mapping internal records on the fly using LLMs, with a human-in-the-loop for review and correction</li>
+            <li>Key technologies: LLMs, Data Annotation &amp; Mapping, Feature Engineering, Benchmarking, LLM Evaluation, Production Monitoring</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>Key Responsibilities:</h4>
+      <ul>
+        <li>Led a team of 2 AI engineers, collaborating with cross-functional stakeholders to align AI initiatives on business impact while mentoring engineers</li>
+        <li>Established a culture of clean, modular AI code, enforcing best practices through code reviews and knowledge sharing</li>
+        <li>Contributed to team scaling through hiring</li>
       </ul>
       <br>
       <h2><strong>Senior AI/ML Engineer</strong> @ Tagbin (December 2024 - February 2026)</h2>
